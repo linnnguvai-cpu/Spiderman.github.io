@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Spider City Mobile Fixed</title>
+<title>Spider City 3D - Swing Update</title>
 <style>
 *{box-sizing:border-box;touch-action:none}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#88c4e7;font-family:Arial,sans-serif;color:white}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8bc7e8;font-family:Arial,sans-serif;color:#fff}
 canvas{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0;touch-action:none}
 #hud{position:fixed;z-index:5;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.pill{background:#071525df;border:1px solid #ffffff55;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:bold;text-shadow:0 1px 3px #000}
-#look{position:fixed;z-index:4;right:10px;top:72px;background:#071525c9;padding:7px 9px;border-radius:9px;font-size:10px;pointer-events:none}
-#stick{position:fixed;z-index:6;left:20px;bottom:26px;width:112px;height:112px;border-radius:50%;background:#ffffff28;border:2px solid #ffffff88}
+.pill{background:#071525df;border:1px solid #ffffff55;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:bold;text-shadow:0 1px 3px #000}
+#cameraHelp{position:fixed;z-index:4;right:10px;top:72px;background:#071525c9;padding:7px 9px;border-radius:9px;font-size:10px;pointer-events:none}
+#maskBtn{position:fixed;z-index:7;right:10px;top:111px;padding:9px 11px;border-radius:10px;border:1px solid #ffffff88;background:#142b43e8;color:white;font-weight:800;font-size:11px}
+#stick{position:fixed;z-index:7;left:20px;bottom:25px;width:112px;height:112px;border-radius:50%;background:#ffffff28;border:2px solid #ffffff88}
 #nub{position:absolute;left:32px;top:32px;width:44px;height:44px;border-radius:50%;background:#ffffffc4;border:2px solid white}
-#web{position:fixed;z-index:6;right:22px;bottom:30px;width:92px;height:92px;border-radius:50%;background:linear-gradient(145deg,#f04454,#97162c);border:3px solid #fff;color:white;font-weight:900;font-size:14px}
-#jump{position:fixed;z-index:6;right:34px;bottom:137px;width:66px;height:66px;border-radius:50%;background:#1768a9;border:2px solid #fff;color:white;font-weight:bold}
+#web{position:fixed;z-index:7;right:20px;bottom:30px;width:94px;height:94px;border-radius:50%;background:linear-gradient(145deg,#f04454,#97162c);border:3px solid #fff;color:white;font-weight:900;font-size:13px}
+#jump{position:fixed;z-index:7;right:34px;bottom:137px;width:66px;height:66px;border-radius:50%;background:#1768a9;border:2px solid #fff;color:white;font-weight:bold;font-size:12px}
 #hint{position:fixed;z-index:4;left:50%;bottom:7px;transform:translateX(-50%);background:#071525c9;border-radius:9px;padding:6px 9px;font-size:10px;white-space:nowrap;pointer-events:none}
 #start{position:fixed;z-index:10;inset:0;background:#061323df;display:grid;place-items:center}
-.card{width:min(88vw,390px);padding:22px;border-radius:20px;background:#10243a;border:1px solid #ffffff55;text-align:center}
+.card{width:min(88vw,400px);padding:22px;border-radius:20px;background:#10243a;border:1px solid #ffffff55;text-align:center}
 h1{margin:0 0 8px;font-size:27px}p{color:#d9e7f5;line-height:1.45;font-size:14px}
 #go{padding:13px 22px;border:0;border-radius:12px;background:#e52c43;color:#fff;font-weight:900;font-size:16px}
 </style>
@@ -27,130 +28,326 @@ h1{margin:0 0 8px;font-size:27px}p{color:#d9e7f5;line-height:1.45;font-size:14px
  <div class="pill">🕷️ SPIDER CITY 3D<br>Độ cao: <span id="alt">0</span> m</div>
  <div class="pill" id="status">Tự do khám phá</div>
 </div>
-<div id="look">VUỐT NỬA PHẢI ĐỂ XOAY CAMERA</div>
+<div id="cameraHelp">VUỐT PHẢI/TRÁI: XOAY · VUỐT LÊN/XUỐNG: NGẮM</div>
+<button id="maskBtn">THÁO MẶT NẠ</button>
 <div id="stick"><div id="nub"></div></div>
 <button id="jump">NHẢY</button>
-<button id="web">BẮN TƠ<br>GIỮ</button>
-<div id="hint">Joystick: lên = tiến · Vuốt phải: xoay camera · Giữ BẮN TƠ: đu dây</div>
+<button id="web">BẮN TƠ<br>GIỮ ĐỂ ĐU</button>
+<div id="hint">Joystick: lên = tiến · Giữ BẮN TƠ để đu · Nút mặt nạ để tháo/đeo</div>
 <div id="start">
  <div class="card">
   <h1>🕷️ Spider City 3D</h1>
-  <p>Bản sửa điều khiển cảm ứng, đường phố thoáng, có va chạm tường và đáp trên mái nhà. Vuốt nửa phải màn hình để xoay camera.</p>
+  <p>Bản Swing Update: đường phố có vạch kẻ và vỉa hè, đu dây có quán tính, điều khiển theo hướng camera và có thể tháo/đeo mặt nạ.</p>
   <button id="go">VÀO THÀNH PHỐ</button>
  </div>
 </div>
+
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-// ---------- Renderer and lighting ----------
+// ============================================================
+// 1. RENDERER, LIGHTING AND BASIC MATERIALS
+// ============================================================
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x88c4e7);
-scene.fog = new THREE.Fog(0x88c4e7, 125, 330);
+scene.background = new THREE.Color(0x8bc7e8);
+scene.fog = new THREE.Fog(0x8bc7e8, 130, 340);
 
-const camera = new THREE.PerspectiveCamera(67, innerWidth / innerHeight, 0.1, 500);
-const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.15));
+const camera = new THREE.PerspectiveCamera(67, innerWidth / innerHeight, 0.1, 520);
+const renderer = new THREE.WebGLRenderer({
+  antialias: false,
+  powerPreference: 'high-performance'
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.1));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = false;
 renderer.domElement.style.touchAction = 'none';
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xe5f5ff, 0x53616b, 2.0));
-const sun = new THREE.DirectionalLight(0xffedce, 2.0);
-sun.position.set(-50, 90, 30);
+scene.add(new THREE.HemisphereLight(0xe8f6ff, 0x58645d, 2.0));
+const sun = new THREE.DirectionalLight(0xffedcf, 2.1);
+sun.position.set(-55, 100, 40);
 scene.add(sun);
 
-const mat = color => new THREE.MeshLambertMaterial({ color });
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(560, 560), mat(0x687d70));
+const mat = (color, roughness = 0.9) =>
+  new THREE.MeshLambertMaterial({ color });
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(600, 600),
+  mat(0x687c6f)
+);
 ground.rotation.x = -Math.PI / 2;
-ground.position.y = -0.15;
+ground.position.y = -0.18;
 scene.add(ground);
 
-// ---------- Roads: buildings are placed in the blocks BETWEEN roads ----------
-const STEP = 38;
+// ============================================================
+// 2. ROADS: ASPHALT, LANES, DOUBLE YELLOW LINES AND CROSSWALKS
+// ============================================================
 const CITY = 4;
-const ROAD_WIDTH = 12;
-const roadMat = mat(0x263441);
-const laneMat = mat(0xe5dfc4);
-const sidewalkMat = mat(0xa7aaa3);
+const STEP = 40;
+const ROAD_WIDTH = 14;
+const roadMaterial = mat(0x252d35);
+const curbMaterial = mat(0x9da4a3);
+const sidewalkMaterial = mat(0xb7b8ad);
+const whiteLineMaterial = new THREE.MeshBasicMaterial({ color: 0xe7e8df });
+const yellowLineMaterial = new THREE.MeshBasicMaterial({ color: 0xf3c94c });
 
 for (let i = -CITY; i <= CITY; i++) {
-  const p = i * STEP;
-  const vertical = new THREE.Mesh(new THREE.BoxGeometry(ROAD_WIDTH, 0.08, 350), roadMat);
-  vertical.position.set(p, -0.025, 0);
-  scene.add(vertical);
+  const roadCoord = i * STEP;
 
-  const horizontal = new THREE.Mesh(new THREE.BoxGeometry(350, 0.08, ROAD_WIDTH), roadMat);
-  horizontal.position.set(0, -0.025, p);
-  scene.add(horizontal);
+  const verticalRoad = new THREE.Mesh(
+    new THREE.BoxGeometry(ROAD_WIDTH, 0.09, 370),
+    roadMaterial
+  );
+  verticalRoad.position.set(roadCoord, -0.035, 0);
+  scene.add(verticalRoad);
 
+  const horizontalRoad = new THREE.Mesh(
+    new THREE.BoxGeometry(370, 0.09, ROAD_WIDTH),
+    roadMaterial
+  );
+  horizontalRoad.position.set(0, -0.035, roadCoord);
+  scene.add(horizontalRoad);
+
+  // Raised curbs and sidewalks on both sides of each avenue.
   for (const side of [-1, 1]) {
-    const walkV = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.14, 350), sidewalkMat);
-    walkV.position.set(p + side * 6.65, 0.015, 0);
+    const curbV = new THREE.Mesh(
+      new THREE.BoxGeometry(0.35, 0.22, 370),
+      curbMaterial
+    );
+    curbV.position.set(roadCoord + side * 7.2, 0.015, 0);
+    scene.add(curbV);
+
+    const curbH = new THREE.Mesh(
+      new THREE.BoxGeometry(370, 0.22, 0.35),
+      curbMaterial
+    );
+    curbH.position.set(0, 0.015, roadCoord + side * 7.2);
+    scene.add(curbH);
+
+    const walkV = new THREE.Mesh(
+      new THREE.BoxGeometry(2.1, 0.16, 370),
+      sidewalkMaterial
+    );
+    walkV.position.set(roadCoord + side * 8.35, 0.04, 0);
     scene.add(walkV);
 
-    const walkH = new THREE.Mesh(new THREE.BoxGeometry(350, 0.14, 1.2), sidewalkMat);
-    walkH.position.set(0, 0.015, p + side * 6.65);
+    const walkH = new THREE.Mesh(
+      new THREE.BoxGeometry(370, 0.16, 2.1),
+      sidewalkMaterial
+    );
+    walkH.position.set(0, 0.04, roadCoord + side * 8.35);
     scene.add(walkH);
   }
-
-  const dashV = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 350), laneMat);
-  dashV.position.set(p, 0.045, 0);
-  scene.add(dashV);
-  const dashH = new THREE.Mesh(new THREE.BoxGeometry(350, 0.1, 0.16), laneMat);
-  dashH.position.set(0, 0.045, p);
-  scene.add(dashH);
 }
 
-// ---------- Buildings and collision data ----------
+// Instanced dashed lane markings keep the road detailed without hundreds of draw calls.
+const dashGeometryV = new THREE.BoxGeometry(0.14, 0.025, 4.3);
+const dashGeometryH = new THREE.BoxGeometry(4.3, 0.025, 0.14);
+const dashCount = 9 * 26 * 4;
+const laneDashesV = new THREE.InstancedMesh(
+  dashGeometryV, whiteLineMaterial, dashCount
+);
+const laneDashesH = new THREE.InstancedMesh(
+  dashGeometryH, whiteLineMaterial, dashCount
+);
+const yellowGeometryV = new THREE.BoxGeometry(0.14, 0.03, 370);
+const yellowGeometryH = new THREE.BoxGeometry(370, 0.03, 0.14);
+const yellowV = new THREE.InstancedMesh(
+  yellowGeometryV, yellowLineMaterial, 18
+);
+const yellowH = new THREE.InstancedMesh(
+  yellowGeometryH, yellowLineMaterial, 18
+);
+const markDummy = new THREE.Object3D();
+let countV = 0;
+let countH = 0;
+let yellowCount = 0;
+
+for (let i = -CITY; i <= CITY; i++) {
+  const x = i * STEP;
+
+  // Double yellow center lines.
+  for (const offset of [-0.24, 0.24]) {
+    markDummy.position.set(x + offset, 0.025, 0);
+    markDummy.rotation.set(0, 0, 0);
+    markDummy.updateMatrix();
+    yellowV.setMatrixAt(yellowCount, markDummy.matrix);
+    yellowCount++;
+
+    markDummy.position.set(0, 0.025, x + offset);
+    markDummy.rotation.set(0, 0, 0);
+    markDummy.updateMatrix();
+    yellowH.setMatrixAt(yellowCount - 1, markDummy.matrix);
+  }
+
+  // Broken white lane dividers.
+  for (let z = -170; z <= 170; z += 13) {
+    for (const lane of [-3.6, 3.6]) {
+      markDummy.position.set(x + lane, 0.025, z);
+      markDummy.rotation.set(0, 0, 0);
+      markDummy.updateMatrix();
+      laneDashesV.setMatrixAt(countV++, markDummy.matrix);
+    }
+  }
+  for (let x2 = -170; x2 <= 170; x2 += 13) {
+    for (const lane of [-3.6, 3.6]) {
+      markDummy.position.set(x2, 0.025, x + lane);
+      markDummy.rotation.set(0, 0, 0);
+      markDummy.updateMatrix();
+      laneDashesH.setMatrixAt(countH++, markDummy.matrix);
+    }
+  }
+}
+laneDashesV.count = countV;
+laneDashesH.count = countH;
+yellowV.count = yellowCount;
+yellowH.count = yellowCount;
+laneDashesV.instanceMatrix.needsUpdate = true;
+laneDashesH.instanceMatrix.needsUpdate = true;
+yellowV.instanceMatrix.needsUpdate = true;
+yellowH.instanceMatrix.needsUpdate = true;
+scene.add(laneDashesV, laneDashesH, yellowV, yellowH);
+
+// Zebra crossings around selected intersections.
+const crosswalkGeometry = new THREE.BoxGeometry(1.15, 0.035, 0.32);
+const crosswalkMaterial = new THREE.MeshBasicMaterial({ color: 0xf2f2e9 });
+const crosswalks = new THREE.InstancedMesh(
+  crosswalkGeometry, crosswalkMaterial, 9 * 9 * 24
+);
+let crossCount = 0;
+for (let ix = -CITY; ix <= CITY; ix++) {
+  for (let iz = -CITY; iz <= CITY; iz++) {
+    const cx = ix * STEP;
+    const cz = iz * STEP;
+    for (let n = 0; n < 6; n++) {
+      const offset = (n - 2.5) * 1.45;
+      // Across the vertical road, on the north and south approaches.
+      for (const side of [-1, 1]) {
+        markDummy.position.set(cx + offset, 0.035, cz + side * 9.4);
+        markDummy.rotation.set(0, 0, 0);
+        markDummy.updateMatrix();
+        crosswalks.setMatrixAt(crossCount++, markDummy.matrix);
+      }
+      // Across the horizontal road, on the east and west approaches.
+      for (const side of [-1, 1]) {
+        markDummy.position.set(cx + side * 9.4, 0.035, cz + offset);
+        markDummy.rotation.set(0, Math.PI / 2, 0);
+        markDummy.updateMatrix();
+        crosswalks.setMatrixAt(crossCount++, markDummy.matrix);
+      }
+    }
+  }
+}
+crosswalks.count = crossCount;
+crosswalks.instanceMatrix.needsUpdate = true;
+scene.add(crosswalks);
+
+// ============================================================
+// 3. BUILDINGS: VARIED ROOFLINES, WINDOWS AND ROOFTOP EQUIPMENT
+// ============================================================
 const buildings = [];
-const buildingColors = [0x607b91, 0x6d7185, 0x89949a, 0x526b75, 0x82766d, 0x64717d];
-const windowMaterial = mat(0xa9d7e8);
-const windowGeometry = new THREE.BoxGeometry(2.1, 2.5, 0.07);
-const maxWindows = 2600;
-const windows = new THREE.InstancedMesh(windowGeometry, windowMaterial, maxWindows);
-const dummy = new THREE.Object3D();
+const buildingColors = [
+  0x526a7f, 0x667b8b, 0x858c94, 0x536e70,
+  0x82776c, 0x596477, 0x6b8390
+];
+const windowMaterial = new THREE.MeshLambertMaterial({
+  color: 0x9fcde0,
+  emissive: 0x142c3a
+});
+const windowGeometry = new THREE.BoxGeometry(2.0, 2.5, 0.08);
+const windowDummy = new THREE.Object3D();
+const windows = new THREE.InstancedMesh(
+  windowGeometry, windowMaterial, 5200
+);
 let windowCount = 0;
 
 for (let ix = -CITY; ix < CITY; ix++) {
   for (let iz = -CITY; iz < CITY; iz++) {
-    // Leave a large open plaza around the spawn point.
+    // Keep a broad central plaza open for the spawn point and first run.
     if ((ix === -1 || ix === 0) && (iz === -1 || iz === 0)) continue;
 
-    const bx = (ix + 0.5) * STEP + (Math.random() - 0.5) * 1.4;
-    const bz = (iz + 0.5) * STEP + (Math.random() - 0.5) * 1.4;
-    const w = 18 + Math.random() * 1.8;
-    const d = 18 + Math.random() * 1.8;
-    const h = 22 + Math.random() * 42;
+    const bx = (ix + 0.5) * STEP + (Math.random() - 0.5) * 1.2;
+    const bz = (iz + 0.5) * STEP + (Math.random() - 0.5) * 1.2;
+    const w = 19 + Math.random() * 1.6;
+    const d = 19 + Math.random() * 1.6;
+    const h = 23 + Math.random() * 48;
+    const color = buildingColors[Math.floor(Math.random() * buildingColors.length)];
 
-    const building = new THREE.Mesh(
+    const tower = new THREE.Mesh(
       new THREE.BoxGeometry(w, h, d),
-      mat(buildingColors[Math.floor(Math.random() * buildingColors.length)])
+      mat(color)
     );
-    building.position.set(bx, h / 2, bz);
-    scene.add(building);
+    tower.position.set(bx, h / 2, bz);
+    scene.add(tower);
 
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(w * 0.42, 0.7, d * 0.42), mat(0x354353));
-    roof.position.set(bx, h + 0.35, bz);
-    scene.add(roof);
+    // A setback crown gives each roof a less box-like silhouette.
+    const crownH = 2.2 + Math.random() * 2.2;
+    const crown = new THREE.Mesh(
+      new THREE.BoxGeometry(w * 0.72, crownH, d * 0.72),
+      mat(color - 0x080808)
+    );
+    crown.position.set(bx, h + crownH / 2, bz);
+    scene.add(crown);
 
-    buildings.push({ x: bx, z: bz, w, d, h });
+    // Small rooftop plant room and ventilation boxes.
+    // A full roof deck makes the entire rooftop a real landing surface.
+    const roofDeck = new THREE.Mesh(
+      new THREE.BoxGeometry(w, 0.24, d),
+      mat(0x465662)
+    );
+    roofDeck.position.set(bx, h + crownH + 0.12, bz);
+    scene.add(roofDeck);
 
-    // Instanced windows: many windows, very few extra draw calls.
-    for (let y = 5; y < h - 3; y += 10) {
-      for (let x = -w / 2 + 3; x < w / 2 - 2; x += 6) {
-        if (windowCount < maxWindows) {
-          dummy.position.set(bx + x, y, bz + d / 2 + 0.045);
-          dummy.rotation.set(0, 0, 0);
-          dummy.updateMatrix();
-          windows.setMatrixAt(windowCount++, dummy.matrix);
-        }
-        if (windowCount < maxWindows) {
-          dummy.position.set(bx + w / 2 + 0.045, y, bz + x);
-          dummy.rotation.set(0, Math.PI / 2, 0);
-          dummy.updateMatrix();
-          windows.setMatrixAt(windowCount++, dummy.matrix);
+    const roofRoom = new THREE.Mesh(
+      new THREE.BoxGeometry(w * 0.26, 2.4, d * 0.22),
+      mat(0x394957)
+    );
+    roofRoom.position.set(bx - w * 0.22, h + crownH + 1.44, bz - d * 0.18);
+    scene.add(roofRoom);
+
+    const ventMaterial = mat(0x68777e);
+    for (let k = 0; k < 2; k++) {
+      const vent = new THREE.Mesh(
+        new THREE.BoxGeometry(1.5, 0.8, 1.5),
+        ventMaterial
+      );
+      vent.position.set(
+        bx + (k ? 1.8 : -1.8),
+        h + crownH + 0.72,
+        bz + d * 0.18
+      );
+      scene.add(vent);
+    }
+
+    // Narrow vertical facade accents.
+    const accentMaterial = mat(0x263e50);
+    for (const side of [-1, 1]) {
+      const accent = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, h * 0.92, 0.18),
+        accentMaterial
+      );
+      accent.position.set(bx + side * (w / 2 - 0.5), h * 0.5, bz + d / 2 + 0.07);
+      scene.add(accent);
+    }
+
+    buildings.push({ x: bx, z: bz, w, d, h: h + crownH + 0.24 });
+
+    // Four sides of window panels, combined into one instanced object.
+    for (let y = 5; y < h - 2; y += 8.5) {
+      for (let x = -w / 2 + 2.8; x <= w / 2 - 2; x += 5.8) {
+        const faces = [
+          [bx + x, y, bz + d / 2 + 0.055, 0],
+          [bx + x, y, bz - d / 2 - 0.055, Math.PI],
+          [bx + w / 2 + 0.055, y, bz + x, Math.PI / 2],
+          [bx - w / 2 - 0.055, y, bz + x, -Math.PI / 2]
+        ];
+        for (const f of faces) {
+          if (windowCount >= windows.instanceMatrix.count) break;
+          windowDummy.position.set(f[0], f[1], f[2]);
+          windowDummy.rotation.set(0, f[3], 0);
+          windowDummy.updateMatrix();
+          windows.setMatrixAt(windowCount++, windowDummy.matrix);
         }
       }
     }
@@ -160,247 +357,334 @@ windows.count = windowCount;
 windows.instanceMatrix.needsUpdate = true;
 scene.add(windows);
 
-// ---------- Trees on sidewalks, away from the road and building footprints ----------
-const trunkGeometry = new THREE.CylinderGeometry(0.25, 0.36, 3.2, 6);
-const crownGeometry = new THREE.IcosahedronGeometry(1.8, 0);
-const trunkInstances = new THREE.InstancedMesh(trunkGeometry, mat(0x765039), 260);
-const crownInstances = new THREE.InstancedMesh(crownGeometry, mat(0x2f8b55), 260);
+// ============================================================
+// 4. TREES AND STREETLIGHTS
+// ============================================================
+const trunkInstances = new THREE.InstancedMesh(
+  new THREE.CylinderGeometry(0.24, 0.34, 3.1, 6),
+  mat(0x765039),
+  280
+);
+const leafInstances = new THREE.InstancedMesh(
+  new THREE.IcosahedronGeometry(1.8, 0),
+  mat(0x2f8b55),
+  280
+);
 let treeCount = 0;
 
 for (let road = -CITY; road <= CITY; road++) {
-  for (let z = -145; z <= 145; z += 42) {
-    // Skip intersections so trees don't stand in the middle of cross streets.
-    if (Math.abs(z / STEP - Math.round(z / STEP)) < 0.24) continue;
+  for (let z = -145; z <= 145; z += 44) {
+    if (Math.abs(z / STEP - Math.round(z / STEP)) < 0.23) continue;
     for (const side of [-1, 1]) {
-      const x = road * STEP + side * 7.9;
-      dummy.position.set(x, 1.6, z);
-      dummy.rotation.set(0, 0, 0);
-      dummy.updateMatrix();
-      trunkInstances.setMatrixAt(treeCount, dummy.matrix);
+      const x = road * STEP + side * 9.5;
+      windowDummy.position.set(x, 1.55, z);
+      windowDummy.rotation.set(0, 0, 0);
+      windowDummy.scale.set(1, 1, 1);
+      windowDummy.updateMatrix();
+      trunkInstances.setMatrixAt(treeCount, windowDummy.matrix);
 
-      dummy.position.set(x, 4.0, z);
-      dummy.scale.setScalar(1);
-      dummy.updateMatrix();
-      crownInstances.setMatrixAt(treeCount, dummy.matrix);
+      windowDummy.position.set(x, 3.8, z);
+      windowDummy.scale.set(1, 1, 1);
+      windowDummy.updateMatrix();
+      leafInstances.setMatrixAt(treeCount, windowDummy.matrix);
       treeCount++;
     }
   }
 }
 trunkInstances.count = treeCount;
-crownInstances.count = treeCount;
+leafInstances.count = treeCount;
 trunkInstances.instanceMatrix.needsUpdate = true;
-crownInstances.instanceMatrix.needsUpdate = true;
-scene.add(trunkInstances, crownInstances);
+leafInstances.instanceMatrix.needsUpdate = true;
+scene.add(trunkInstances, leafInstances);
 
-// ---------- Streetlights: compact low-poly fixtures ----------
-const lampPostMaterial = mat(0x303b45);
-const lampBulbMaterial = new THREE.MeshBasicMaterial({ color: 0xffe5a0 });
+const lampPoleMaterial = mat(0x303b45);
+const lampBulbMaterial = new THREE.MeshBasicMaterial({ color: 0xffe5a4 });
 for (let road = -CITY; road <= CITY; road++) {
-  for (let z = -128; z <= 128; z += 64) {
-    if (Math.abs(z / STEP - Math.round(z / STEP)) < 0.20) continue;
+  for (let z = -130; z <= 130; z += 65) {
+    if (Math.abs(z / STEP - Math.round(z / STEP)) < 0.22) continue;
     for (const side of [-1, 1]) {
-      const x = road * STEP + side * 7.2;
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.15, 5.6, 6), lampPostMaterial);
-      post.position.set(x, 2.8, z);
-      scene.add(post);
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.13, 0.13), lampPostMaterial);
-      arm.position.set(x - side * 0.55, 5.45, z);
+      const x = road * STEP + side * 8.9;
+      const pole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.1, 0.15, 5.8, 6),
+        lampPoleMaterial
+      );
+      pole.position.set(x, 2.9, z);
+      scene.add(pole);
+
+      const arm = new THREE.Mesh(
+        new THREE.BoxGeometry(1.45, 0.13, 0.13),
+        lampPoleMaterial
+      );
+      arm.position.set(x - side * 0.65, 5.58, z);
       scene.add(arm);
-      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 6, 5), lampBulbMaterial);
-      bulb.position.set(x - side * 1.05, 5.25, z);
+
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.23, 6, 5),
+        lampBulbMaterial
+      );
+      bulb.position.set(x - side * 1.25, 5.38, z);
       scene.add(bulb);
     }
   }
 }
 
-// ---------- Traffic: cars travel along the vertical avenues ----------
+// ============================================================
+// 5. CARS WITH BODY, GLASS, LIGHTS, BUMPERS AND WHEELS
+// ============================================================
 const cars = [];
-const carColors = [0xc92f3e, 0x2878b9, 0xe5e8ec, 0xd49a2d, 0x252b35];
+const carPaints = [0xc92f3e, 0x2878b9, 0xe5e8ec, 0xd49a2d, 0x252b35];
 const tireMaterial = mat(0x12171c);
-const hubMaterial = mat(0x9aa4a8);
+const hubMaterial = mat(0x929da2);
 const glassMaterial = mat(0x31566d);
-for (let i = 0; i < 10; i++) {
-  const car = new THREE.Group();
-  const paint = mat(carColors[i % carColors.length]);
 
-  const body = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.95, 5.4), paint);
+for (let i = 0; i < 12; i++) {
+  const car = new THREE.Group();
+  const paint = mat(carPaints[i % carPaints.length]);
+
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(3.25, 0.92, 5.35),
+    paint
+  );
   body.position.y = 0.78;
   car.add(body);
 
-  const hood = new THREE.Mesh(new THREE.BoxGeometry(3.05, 0.22, 1.45), paint);
-  hood.position.set(0, 1.28, 1.78);
+  const hood = new THREE.Mesh(
+    new THREE.BoxGeometry(3.05, 0.2, 1.45),
+    paint
+  );
+  hood.position.set(0, 1.25, 1.75);
   car.add(hood);
 
-  const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.82, 2.7), glassMaterial);
-  cabin.position.set(0, 1.52, -0.18);
+  const cabin = new THREE.Mesh(
+    new THREE.BoxGeometry(2.55, 0.82, 2.65),
+    glassMaterial
+  );
+  cabin.position.set(0, 1.52, -0.2);
   car.add(cabin);
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.14, 2.32), paint);
-  roof.position.set(0, 1.97, -0.18);
+
+  const roof = new THREE.Mesh(
+    new THREE.BoxGeometry(2.35, 0.13, 2.25),
+    paint
+  );
+  roof.position.set(0, 1.96, -0.2);
   car.add(roof);
 
-  const bumperMaterial = mat(0x1b2229);
-  const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.2, 0.18), bumperMaterial);
-  frontBumper.position.set(0, 0.48, 2.76);
-  car.add(frontBumper);
-  const rearBumper = frontBumper.clone();
-  rearBumper.position.z = -2.76;
+  const bumper = new THREE.Mesh(
+    new THREE.BoxGeometry(3.32, 0.2, 0.18),
+    mat(0x1c2329)
+  );
+  bumper.position.set(0, 0.48, 2.73);
+  car.add(bumper);
+  const rearBumper = bumper.clone();
+  rearBumper.position.z = -2.73;
   car.add(rearBumper);
 
-  const headlightMaterial = new THREE.MeshBasicMaterial({ color: 0xfff0bd });
-  const tailMaterial = new THREE.MeshBasicMaterial({ color: 0xff3030 });
-  for (const x of [-1.05, 1.05]) {
-    const headlight = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.2, 0.06), headlightMaterial);
-    headlight.position.set(x, 0.96, 2.77);
+  const headlightMaterial = new THREE.MeshBasicMaterial({ color: 0xfff1c6 });
+  const tailLightMaterial = new THREE.MeshBasicMaterial({ color: 0xe52c32 });
+  for (const x of [-1.08, 1.08]) {
+    const headlight = new THREE.Mesh(
+      new THREE.BoxGeometry(0.48, 0.19, 0.06),
+      headlightMaterial
+    );
+    headlight.position.set(x, 0.98, 2.75);
     car.add(headlight);
-    const taillight = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.06), tailMaterial);
-    taillight.position.set(x, 0.96, -2.77);
-    car.add(taillight);
+
+    const tailLight = new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 0.19, 0.06),
+      tailLightMaterial
+    );
+    tailLight.position.set(x, 0.98, -2.75);
+    car.add(tailLight);
   }
 
-  for (const x of [-1.62, 1.62]) {
+  for (const x of [-1.64, 1.64]) {
     for (const z of [-1.78, 1.78]) {
-      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.26, 10), tireMaterial);
+      const wheel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.45, 0.27, 10),
+        tireMaterial
+      );
       wheel.rotation.z = Math.PI / 2;
-      wheel.position.set(x, 0.45, z);
+      wheel.position.set(x, 0.46, z);
       car.add(wheel);
-      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.28, 8), hubMaterial);
+
+      const hub = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.19, 0.19, 0.29, 8),
+        hubMaterial
+      );
       hub.rotation.z = Math.PI / 2;
       hub.position.copy(wheel.position);
       car.add(hub);
     }
   }
 
-  const laneSide = i % 2 === 0 ? -1 : 1;
   const avenue = (i % 5) - 2;
-  car.position.set(avenue * STEP + laneSide * 2.4, 0.05, -150 + i * 29);
-  car.rotation.y = laneSide === 1 ? Math.PI : 0;
-  car.userData.speed = (laneSide === 1 ? 1 : -1) * (7 + (i % 3) * 1.5);
+  const lane = i % 2 === 0 ? -3.25 : 3.25;
+  const direction = i % 2 === 0 ? 1 : -1;
+  car.position.set(avenue * STEP + lane, 0.04, -155 + i * 27);
+  car.rotation.y = direction > 0 ? 0 : Math.PI;
+  car.userData.speed = direction * (7 + (i % 3) * 1.5);
   scene.add(car);
   cars.push(car);
 }
 
-// ---------- Player model: custom red/blue masked hero ----------
+// ============================================================
+// 6. PLAYER: ORIGINAL RED/BLUE HERO WITH TOGGLE MASK
+// ============================================================
 const hero = new THREE.Group();
 const red = mat(0xb51d35);
-const darkRed = mat(0x751528);
+const redDark = mat(0x781629);
 const blue = mat(0x173b69);
 const black = mat(0x111820);
-const white = new THREE.MeshStandardMaterial({ color: 0xf4f7fb, roughness: 0.45 });
+const white = new THREE.MeshLambertMaterial({ color: 0xf5f7fb });
+const skin = mat(0xc98e70);
+const hair = mat(0x20232a);
 
-function addHeroPart(parent, geometry, material, x, y, z, sx = 1, sy = 1, sz = 1, rz = 0) {
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.set(x, y, z);
-  mesh.scale.set(sx, sy, sz);
-  mesh.rotation.z = rz;
-  parent.add(mesh);
-  return mesh;
+function addPart(parent, geometry, material, x, y, z, sx = 1, sy = 1, sz = 1, rz = 0) {
+  const object = new THREE.Mesh(geometry, material);
+  object.position.set(x, y, z);
+  object.scale.set(sx, sy, sz);
+  object.rotation.z = rz;
+  parent.add(object);
+  return object;
 }
 
-// Body and neck.
-addHeroPart(hero, new THREE.CapsuleGeometry(0.43, 0.9, 6, 12), red, 0, 1.58, 0);
-addHeroPart(hero, new THREE.SphereGeometry(0.16, 10, 8), darkRed, 0, 2.25, 0);
-addHeroPart(hero, new THREE.SphereGeometry(0.43, 20, 16), red, 0, 2.65, 0);
+// Torso, waist and suit panels.
+const torso = new THREE.Group();
+hero.add(torso);
+addPart(torso, new THREE.CapsuleGeometry(0.43, 0.92, 5, 10), red, 0, 1.63, 0);
+addPart(torso, new THREE.BoxGeometry(0.83, 0.22, 0.55), blue, 0, 1.08, 0);
 
-// Mask eye lenses and raised dark rims.
 for (const side of [-1, 1]) {
-  addHeroPart(hero, new THREE.SphereGeometry(0.145, 12, 9), black, side * 0.17, 2.66, 0.365, 0.78, 1.25, 0.34, -side * 0.18);
-  addHeroPart(hero, new THREE.SphereGeometry(0.115, 12, 9), white, side * 0.17, 2.66, 0.395, 0.74, 1.2, 0.32, -side * 0.18);
+  addPart(torso, new THREE.CapsuleGeometry(0.115, 0.72, 4, 7), blue, side * 0.32, 1.58, 0.02);
+  addPart(torso, new THREE.BoxGeometry(0.1, 0.6, 0.04), redDark, side * 0.37, 1.6, 0.25);
 }
 
-// Blue waist and side panels.
-addHeroPart(hero, new THREE.BoxGeometry(0.82, 0.24, 0.55), blue, 0, 1.02, 0);
+// Spider-style chest symbol and small suit lines.
+addPart(torso, new THREE.SphereGeometry(0.12, 10, 8), black, 0, 1.82, 0.43, 0.7, 1.3, 0.3);
+const suitLineMaterial = new THREE.LineBasicMaterial({ color: 0x4c1422 });
+for (let i = 0; i < 5; i++) {
+  const y = 1.43 + i * 0.14;
+  const line = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-0.29, y, 0.405),
+      new THREE.Vector3(0.29, y, 0.405)
+    ]),
+    suitLineMaterial
+  );
+  torso.add(line);
+}
+
+// Neck and two possible heads: an exposed face and a removable-looking mask.
+addPart(hero, new THREE.CylinderGeometry(0.15, 0.17, 0.28, 10), skin, 0, 2.29, 0);
+
+const faceGroup = new THREE.Group();
+hero.add(faceGroup);
+addPart(faceGroup, new THREE.SphereGeometry(0.39, 16, 12), skin, 0, 2.67, 0);
+addPart(faceGroup, new THREE.SphereGeometry(0.35, 12, 8), hair, 0, 2.88, -0.07, 1.04, 0.55, 1);
 for (const side of [-1, 1]) {
-  addHeroPart(hero, new THREE.CapsuleGeometry(0.12, 0.72, 4, 7), blue, side * 0.32, 1.53, 0.015);
+  addPart(faceGroup, new THREE.SphereGeometry(0.055, 8, 6), white, side * 0.14, 2.68, 0.335, 1, 1, 0.35);
+  addPart(faceGroup, new THREE.SphereGeometry(0.027, 8, 6), black, side * 0.14, 2.68, 0.365, 1, 1, 0.35);
 }
-
-// Shoulder pivots and articulated upper/lower arms.
-const armPivots = [];
+addPart(faceGroup, new THREE.SphereGeometry(0.07, 8, 6), skin, 0, 2.55, 0.36, 0.75, 0.7, 0.6);
+const mouth = new THREE.Mesh(
+  new THREE.BoxGeometry(0.15, 0.025, 0.025),
+  mat(0x713e37)
+);
+mouth.position.set(0, 2.47, 0.36);
+faceGroup.add(mouth);
 for (const side of [-1, 1]) {
-  const shoulder = new THREE.Group();
-  shoulder.position.set(side * 0.53, 2.05, 0);
-  hero.add(shoulder);
-  addHeroPart(shoulder, new THREE.SphereGeometry(0.24, 10, 8), red, 0, 0, 0);
-  addHeroPart(shoulder, new THREE.CapsuleGeometry(0.16, 0.52, 4, 8), red, side * 0.08, -0.42, 0, 1, 1, 1, -side * 0.12);
-  const forearm = new THREE.Group();
-  forearm.position.set(side * 0.1, -0.78, 0.015);
-  shoulder.add(forearm);
-  addHeroPart(forearm, new THREE.CapsuleGeometry(0.14, 0.48, 4, 8), darkRed, 0, -0.31, 0);
-  addHeroPart(forearm, new THREE.SphereGeometry(0.16, 10, 8), red, 0, -0.62, 0.02);
-  armPivots.push(shoulder);
+  addPart(faceGroup, new THREE.SphereGeometry(0.1, 8, 6), skin, side * 0.38, 2.66, 0);
 }
 
-// Articulated legs and boots.
-const legPivots = [];
+const maskGroup = new THREE.Group();
+hero.add(maskGroup);
+addPart(maskGroup, new THREE.SphereGeometry(0.43, 18, 14), red, 0, 2.67, 0);
 for (const side of [-1, 1]) {
-  const leg = new THREE.Group();
-  leg.position.set(side * 0.24, 1.0, 0);
-  hero.add(leg);
-  addHeroPart(leg, new THREE.CapsuleGeometry(0.18, 0.52, 4, 8), blue, 0, -0.34, 0);
-  const shin = new THREE.Group();
-  shin.position.set(0, -0.67, 0);
-  leg.add(shin);
-  addHeroPart(shin, new THREE.CapsuleGeometry(0.17, 0.45, 4, 8), blue, 0, -0.28, 0);
-  addHeroPart(shin, new THREE.BoxGeometry(0.38, 0.22, 0.58), black, 0, -0.59, 0.12);
-  legPivots.push(leg);
+  addPart(maskGroup, new THREE.SphereGeometry(0.15, 12, 9), redDark, side * 0.17, 2.68, 0.36, 0.8, 1.25, 0.35, -side * 0.16);
+  addPart(maskGroup, new THREE.SphereGeometry(0.115, 12, 9), white, side * 0.17, 2.68, 0.39, 0.74, 1.17, 0.3, -side * 0.16);
 }
-
-// Chest spider emblem and thin suit-web details.
-addHeroPart(hero, new THREE.SphereGeometry(0.1, 8, 6), black, 0, 1.77, 0.425, 0.7, 1.35, 0.3);
-
-// Raised spider emblem, shoulder accents and subtle web-pattern seams.
-const emblemRed = mat(0xd8dce4);
-for (const side of [-1, 1]) {
-  addHeroPart(hero, new THREE.SphereGeometry(0.055, 8, 6), black, side * 0.12, 1.82, 0.49, 0.7, 1.8, 0.7);
-  addHeroPart(hero, new THREE.BoxGeometry(0.22, 0.055, 0.035), emblemRed, side * 0.31, 2.12, 0.27, 1, 1, 1, side * 0.18);
-}
-// Fine web lines on the mask, kept sparse for mobile performance.
-const maskWebMat = new THREE.LineBasicMaterial({ color: 0x651426 });
+const maskLineMaterial = new THREE.LineBasicMaterial({ color: 0x711629 });
 for (let i = -2; i <= 2; i++) {
   const x = i * 0.12;
   const line = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(x, 2.42, 0.31),
-      new THREE.Vector3(x * 0.72, 2.86, 0.30)
+      new THREE.Vector3(x, 2.43, 0.31),
+      new THREE.Vector3(x * 0.72, 2.88, 0.28)
     ]),
-    maskWebMat
+    maskLineMaterial
   );
-  hero.add(line);
+  maskGroup.add(line);
 }
-const emblemLineMat = new THREE.LineBasicMaterial({ color: 0x111820 });
+faceGroup.visible = false;
+maskGroup.visible = true;
+
+const shoulders = [];
+const elbows = [];
 for (const side of [-1, 1]) {
-  addHeroPart(hero, new THREE.BoxGeometry(0.09, 0.52, 0.035), darkRed, side * 0.37, 1.58, 0.24);
+  const shoulder = new THREE.Group();
+  shoulder.position.set(side * 0.52, 2.08, 0);
+  hero.add(shoulder);
+  addPart(shoulder, new THREE.SphereGeometry(0.22, 10, 8), red, 0, 0, 0);
+  addPart(shoulder, new THREE.CapsuleGeometry(0.16, 0.54, 4, 8), red, side * 0.08, -0.39, 0, 1, 1, 1, -side * 0.1);
+
+  const elbow = new THREE.Group();
+  elbow.position.set(side * 0.1, -0.72, 0);
+  shoulder.add(elbow);
+  addPart(elbow, new THREE.SphereGeometry(0.14, 8, 6), redDark, 0, 0, 0);
+  addPart(elbow, new THREE.CapsuleGeometry(0.14, 0.48, 4, 8), redDark, 0, -0.29, 0);
+  addPart(elbow, new THREE.SphereGeometry(0.15, 10, 8), red, 0, -0.57, 0.02);
+  shoulders.push(shoulder);
+  elbows.push(elbow);
 }
-for (let i = 0; i < 4; i++) {
-  const y = 1.48 + i * 0.15;
-  const line = new THREE.Line(
-    new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(-0.28, y, 0.405),
-      new THREE.Vector3(0.28, y, 0.405)
-    ]),
-    emblemLineMat
-  );
-  hero.add(line);
+
+const thighs = [];
+const knees = [];
+for (const side of [-1, 1]) {
+  const thigh = new THREE.Group();
+  thigh.position.set(side * 0.24, 1.06, 0);
+  hero.add(thigh);
+  addPart(thigh, new THREE.CapsuleGeometry(0.18, 0.53, 4, 8), blue, 0, -0.33, 0);
+
+  const knee = new THREE.Group();
+  knee.position.set(0, -0.66, 0);
+  thigh.add(knee);
+  addPart(knee, new THREE.SphereGeometry(0.16, 9, 7), redDark, 0, 0, 0);
+  addPart(knee, new THREE.CapsuleGeometry(0.16, 0.48, 4, 8), blue, 0, -0.28, 0);
+  addPart(knee, new THREE.BoxGeometry(0.36, 0.2, 0.55), black, 0, -0.57, 0.13);
+  thighs.push(thigh);
+  knees.push(knee);
 }
 scene.add(hero);
 
-// ---------- Player physics, rooftop and wall collision ----------
+// Mask toggle button.
+const maskButton = document.getElementById('maskBtn');
+let maskOn = true;
+maskButton.addEventListener('click', () => {
+  maskOn = !maskOn;
+  maskGroup.visible = maskOn;
+  faceGroup.visible = !maskOn;
+  maskButton.textContent = maskOn ? 'THÁO MẶT NẠ' : 'ĐEO MẶT NẠ';
+});
+
+// ============================================================
+// 7. PLAYER PHYSICS, WALL COLLISION AND ROOFTOP LANDING
+// ============================================================
 const HERO_RADIUS = 0.58;
-const HERO_HEIGHT = 3.15;
-const FLOOR_Y = 0.12;
-const pos = new THREE.Vector3(0, FLOOR_Y, 0); // position is at the player's feet
+const FLOOR_Y = 0.14;
+const pos = new THREE.Vector3(0, FLOOR_Y, 0); // player's feet
 const vel = new THREE.Vector3();
-let yaw = 0;
-let pitch = 0.12;
+let cameraYaw = 0;
+let cameraPitch = 0.08;
 let anchor = null;
 let ropeLength = 0;
 let webLine = null;
 let started = false;
-let joy = { x: 0, y: 0 };
 let stickPointer = null;
 let lookPointer = null;
+let joy = { x: 0, y: 0 };
 let lastLookX = 0;
 let lastLookY = 0;
-let lastGroundY = FLOOR_Y;
+let movementTime = 0;
 
 const status = document.getElementById('status');
 const alt = document.getElementById('alt');
@@ -410,87 +694,106 @@ const webButton = document.getElementById('web');
 const jumpButton = document.getElementById('jump');
 const webMaterial = new THREE.LineBasicMaterial({ color: 0xffffff });
 
-function overlapsBuilding(x, z, b, margin = HERO_RADIUS) {
-  return x > b.x - b.w / 2 - margin &&
-         x < b.x + b.w / 2 + margin &&
-         z > b.z - b.d / 2 - margin &&
-         z < b.z + b.d / 2 + margin;
+function getCameraForward() {
+  // This exact direction drives both the view and the joystick, preventing reversed controls.
+  return new THREE.Vector3(-Math.sin(cameraYaw), 0, Math.cos(cameraYaw)).normalize();
+}
+function getCameraRight() {
+  const forward = getCameraForward();
+  return new THREE.Vector3(forward.z, 0, -forward.x).normalize();
+}
+function insideBuilding(x, z, b, extra = HERO_RADIUS) {
+  return x > b.x - b.w / 2 - extra &&
+         x < b.x + b.w / 2 + extra &&
+         z > b.z - b.d / 2 - extra &&
+         z < b.z + b.d / 2 + extra;
 }
 function blockedAt(x, z, feetY) {
   for (const b of buildings) {
-    // When the feet are below a roof, the building is a solid wall.
-    if (feetY < b.h - 0.06 && overlapsBuilding(x, z, b)) return true;
+    if (feetY < b.h - 0.05 && insideBuilding(x, z, b)) return true;
   }
   return false;
 }
-function moveWithWallCollision(dx, dz) {
-  // Small substeps prevent fast movement from tunnelling through thin collision bounds.
-  const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.35));
+function moveWithCollision(dx, dz) {
+  const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.28));
   const sx = dx / steps;
   const sz = dz / steps;
+
   for (let i = 0; i < steps; i++) {
-    const nx = pos.x + sx;
-    if (!blockedAt(nx, pos.z, pos.y)) pos.x = nx;
-    else vel.x = 0;
+    const nextX = pos.x + sx;
+    if (!blockedAt(nextX, pos.z, pos.y)) pos.x = nextX;
+    else vel.x *= 0.18;
 
-    const nz = pos.z + sz;
-    if (!blockedAt(pos.x, nz, pos.y)) pos.z = nz;
-    else vel.z = 0;
+    const nextZ = pos.z + sz;
+    if (!blockedAt(pos.x, nextZ, pos.y)) pos.z = nextZ;
+    else vel.z *= 0.18;
   }
 }
-function findRoofLanding(previousY, nextY) {
-  if (vel.y > 0 || nextY > previousY) return null;
-  let roof = null;
+function findRoofLanding(oldY, newY) {
+  if (vel.y > 0 || newY > oldY) return null;
+  let landed = null;
   for (const b of buildings) {
-    const inside = Math.abs(pos.x - b.x) < b.w / 2 - 0.2 &&
-                   Math.abs(pos.z - b.z) < b.d / 2 - 0.2;
-    if (inside && previousY >= b.h && nextY <= b.h && (!roof || b.h > roof.h)) roof = b;
+    const inside = Math.abs(pos.x - b.x) < b.w / 2 - 0.12 &&
+                   Math.abs(pos.z - b.z) < b.d / 2 - 0.12;
+    if (inside && oldY >= b.h && newY <= b.h) {
+      if (!landed || b.h > landed.h) landed = b;
+    }
   }
-  return roof;
+  return landed;
 }
 
+// ============================================================
+// 8. WEB SHOOTING AND PENDULUM SWING
+// ============================================================
 function shootWeb() {
-  const forward = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
+  const forward = getCameraForward();
   let bestPoint = null;
   let bestScore = Infinity;
 
   for (const b of buildings) {
+    const toCenter = new THREE.Vector3(b.x - pos.x, 0, b.z - pos.z);
+    const horizontalDistance = toCenter.length();
+    if (horizontalDistance < 5 || horizontalDistance > 105) continue;
+
+    const ahead = toCenter.normalize().dot(forward);
+    if (ahead < 0.15) continue;
+
+    // Find the nearest facade point on the side facing the player.
     const dx = pos.x - b.x;
     const dz = pos.z - b.z;
-    const horizontal = Math.hypot(dx, dz);
-    if (horizontal < 4 || horizontal > 125) continue;
-    const towardBuilding = new THREE.Vector3(-dx, 0, -dz).normalize();
-    const ahead = towardBuilding.dot(forward);
-    if (ahead < 0.08) continue;
+    let ax = THREE.MathUtils.clamp(pos.x, b.x - b.w / 2, b.x + b.w / 2);
+    let az = THREE.MathUtils.clamp(pos.z, b.z - b.d / 2, b.z + b.d / 2);
 
-    // Attach to the nearest facade edge facing the player, just above the roof.
-    let ax = b.x;
-    let az = b.z;
-    if (Math.abs(dx) > Math.abs(dz)) {
-      ax = b.x + Math.sign(dx) * (b.w / 2);
-      az = THREE.MathUtils.clamp(pos.z, b.z - b.d / 2, b.z + b.d / 2);
+    if (Math.abs(dx) / b.w > Math.abs(dz) / b.d) {
+      ax = b.x + Math.sign(dx || 1) * b.w / 2;
     } else {
-      az = b.z + Math.sign(dz) * (b.d / 2);
-      ax = THREE.MathUtils.clamp(pos.x, b.x - b.w / 2, b.x + b.w / 2);
+      az = b.z + Math.sign(dz || 1) * b.d / 2;
     }
-    const point = new THREE.Vector3(ax, b.h + 1.8, az);
+
+    const ay = Math.max(pos.y + 10, b.h * 0.78);
+    const point = new THREE.Vector3(ax, Math.min(ay, b.h + 1.8), az);
     const distance = point.distanceTo(pos);
-    const score = distance - ahead * 16;
-    if (distance < 130 && score < bestScore) {
+    if (distance > 110) continue;
+
+    const score = distance - ahead * 22;
+    if (score < bestScore) {
       bestScore = score;
       bestPoint = point;
     }
   }
 
   if (!bestPoint) {
-    status.textContent = 'Hãy hướng về phía một tòa nhà';
+    status.textContent = 'Hãy hướng camera về một tòa nhà';
     return;
   }
+
   anchor = bestPoint;
   const distance = pos.distanceTo(anchor);
-  ropeLength = Math.max(9, distance * 0.96);
-  const pull = anchor.clone().sub(pos).normalize();
-  vel.addScaledVector(pull, 2.2);
+  ropeLength = Math.max(8, distance * 0.97);
+
+  // A small initial impulse starts the pendulum without teleporting the player.
+  const towardAnchor = anchor.clone().sub(pos).normalize();
+  vel.addScaledVector(towardAnchor, 1.5);
 
   if (webLine) {
     scene.remove(webLine);
@@ -498,13 +801,13 @@ function shootWeb() {
   }
   webLine = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints([
-      pos.clone().add(new THREE.Vector3(0, 2.7, 0)),
+      pos.clone().add(new THREE.Vector3(0.42, 2.55, 0.08)),
       anchor
     ]),
     webMaterial
   );
   scene.add(webLine);
-  status.textContent = 'Đang bám tơ';
+  status.textContent = 'Đang đu tơ';
 }
 function releaseWeb() {
   anchor = null;
@@ -521,22 +824,24 @@ function jump() {
   if (anchor) releaseWeb();
 }
 
-// ---------- Touch controls ----------
-function resetStick() {
-  stickPointer = null;
-  joy = { x: 0, y: 0 };
-  nub.style.transform = '';
-}
+// ============================================================
+// 9. TOUCH INPUT: CAMERA DRAG AND JOYSTICK
+// ============================================================
 function updateStick(e) {
-  const r = stick.getBoundingClientRect();
-  const dx = e.clientX - (r.left + r.width / 2);
-  const dy = e.clientY - (r.top + r.height / 2);
+  const rect = stick.getBoundingClientRect();
+  const dx = e.clientX - (rect.left + rect.width / 2);
+  const dy = e.clientY - (rect.top + rect.height / 2);
   const length = Math.hypot(dx, dy);
   const amount = Math.min(39, length);
   const angle = Math.atan2(dy, dx);
   joy.x = Math.cos(angle) * amount / 39;
   joy.y = Math.sin(angle) * amount / 39;
   nub.style.transform = `translate(${joy.x * 39}px,${joy.y * 39}px)`;
+}
+function stopStick() {
+  stickPointer = null;
+  joy = { x: 0, y: 0 };
+  nub.style.transform = '';
 }
 stick.addEventListener('pointerdown', e => {
   e.preventDefault();
@@ -548,9 +853,9 @@ stick.addEventListener('pointermove', e => {
   if (e.pointerId === stickPointer) updateStick(e);
 });
 stick.addEventListener('pointerup', e => {
-  if (e.pointerId === stickPointer) resetStick();
+  if (e.pointerId === stickPointer) stopStick();
 });
-stick.addEventListener('pointercancel', resetStick);
+stick.addEventListener('pointercancel', stopStick);
 
 webButton.addEventListener('pointerdown', e => {
   e.preventDefault();
@@ -568,143 +873,171 @@ jumpButton.addEventListener('pointerdown', e => {
   jump();
 });
 
-// Listen at document level so camera drag still works when the finger moves off the canvas.
-document.addEventListener('pointerdown', e => {
-  if (!started || e.clientX < innerWidth * 0.42) return;
-  if (e.target.closest && e.target.closest('#stick,#web,#jump,#start')) return;
+// Camera controls are attached to the canvas only, so UI buttons never steal camera input.
+renderer.domElement.addEventListener('pointerdown', e => {
+  if (!started || e.clientX < innerWidth * 0.38) return;
   lookPointer = e.pointerId;
   lastLookX = e.clientX;
   lastLookY = e.clientY;
-}, true);
-
-document.addEventListener('pointermove', e => {
+  try { renderer.domElement.setPointerCapture(e.pointerId); } catch (_) {}
+});
+renderer.domElement.addEventListener('pointermove', e => {
   if (e.pointerId !== lookPointer) return;
-  e.preventDefault();
   const dx = e.clientX - lastLookX;
   const dy = e.clientY - lastLookY;
-  yaw -= dx * 0.008; // swipe right rotates the view to the right
-  pitch = THREE.MathUtils.clamp(pitch - dy * 0.009, -0.95, 1.15);
+
+  // Finger right rotates view right. Finger up makes the camera look up.
+  cameraYaw -= dx * 0.007;
+  cameraPitch += -dy * 0.008;
+  cameraPitch = THREE.MathUtils.clamp(cameraPitch, -0.62, 0.72);
+
   lastLookX = e.clientX;
   lastLookY = e.clientY;
-}, { capture: true, passive: false });
-
+});
 function stopLook(e) {
   if (e.pointerId === lookPointer) lookPointer = null;
 }
-document.addEventListener('pointerup', stopLook, true);
-document.addEventListener('pointercancel', stopLook, true);
+renderer.domElement.addEventListener('pointerup', stopLook);
+renderer.domElement.addEventListener('pointercancel', stopLook);
 
-// ---------- Update loop ----------
-function update(dt) {
-  // Joystick up moves forward in the direction the camera is facing.
-  // Camera-relative movement: joystick up always follows the camera's horizontal forward direction.
-  const forward = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).normalize();
-  const right = new THREE.Vector3(forward.z, 0, -forward.x).normalize();
-  const move = forward.multiplyScalar(-joy.y).add(right.multiplyScalar(joy.x));
+// ============================================================
+// 10. UPDATE LOOP: MOVEMENT, SWING, LANDING AND CHARACTER ANIMATION
+// ============================================================
+const cameraTarget = new THREE.Vector3();
+const cameraAim = new THREE.Vector3();
+
+function update(dt, now) {
+  const forward = getCameraForward();
+  const right = getCameraRight();
+
+  // Joystick up is negative screen Y, so negate joy.y to move forward.
+  const move = forward.clone().multiplyScalar(-joy.y)
+    .add(right.clone().multiplyScalar(joy.x));
   if (move.lengthSq() > 1) move.normalize();
 
-  const acceleration = anchor ? 14 : 21;
+  const acceleration = anchor ? 13.5 : 20;
   vel.x += move.x * acceleration * dt;
   vel.z += move.z * acceleration * dt;
-  const friction = joy.x || joy.y ? 0.985 : 0.90;
-  vel.x *= Math.pow(friction, dt * 60);
-  vel.z *= Math.pow(friction, dt * 60);
 
-  // Limit horizontal speed to keep collision resolution stable on mobile.
+  const hasInput = Math.abs(joy.x) + Math.abs(joy.y) > 0.08;
+  const drag = hasInput ? 0.985 : (anchor ? 0.994 : 0.90);
+  vel.x *= Math.pow(drag, dt * 60);
+  vel.z *= Math.pow(drag, dt * 60);
+
   const horizontalSpeed = Math.hypot(vel.x, vel.z);
-  const maxSpeed = anchor ? 21 : 12;
+  const maxSpeed = anchor ? 24 : 11.5;
   if (horizontalSpeed > maxSpeed) {
     vel.x *= maxSpeed / horizontalSpeed;
     vel.z *= maxSpeed / horizontalSpeed;
   }
 
-  vel.y -= 17.5 * dt;
-  if (anchor) {
-    // Gravity produces the pendulum swing. Remove only outward rope stretch.
-    const radialNow = pos.clone().sub(anchor);
-    if (radialNow.lengthSq() > 0.001) {
-      const n = radialNow.normalize();
-      const radialSpeed = vel.dot(n);
-      if (radialSpeed > 0) vel.addScaledVector(n, -radialSpeed);
-    }
-  }
-
-  const previousY = pos.y;
-  const dx = vel.x * dt;
-  const dz = vel.z * dt;
-  moveWithWallCollision(dx, dz);
-
+  // Gravity and pendulum rope constraint.
+  vel.y -= 18 * dt;
+  const oldY = pos.y;
+  moveWithCollision(vel.x * dt, vel.z * dt);
   pos.y += vel.y * dt;
+
   if (anchor) {
     const radial = pos.clone().sub(anchor);
     const distance = radial.length();
-    if (distance > ropeLength) {
+    if (distance > ropeLength && distance > 0.001) {
       radial.normalize();
       pos.copy(anchor).addScaledVector(radial, ropeLength);
-      const outward = vel.dot(radial);
-      if (outward > 0) vel.addScaledVector(radial, -outward);
+      const outwardSpeed = vel.dot(radial);
+      vel.addScaledVector(radial, -outwardSpeed);
     }
   }
 
-  const roof = findRoofLanding(previousY, pos.y);
+  // When falling through the roof height inside a building footprint, land on it.
+  const roof = findRoofLanding(oldY, pos.y);
   if (roof) {
-    pos.y = roof.h + 0.12;
+    pos.y = roof.h + 0.14;
     vel.y = 0;
     if (anchor) releaseWeb();
+    status.textContent = 'Đang đứng trên mái nhà';
   }
+
   if (pos.y < FLOOR_Y) {
     pos.y = FLOOR_Y;
     if (vel.y < 0) vel.y = 0;
     if (anchor) releaseWeb();
+    if (!roof && status.textContent === 'Đang đứng trên mái nhà') {
+      status.textContent = 'Tự do khám phá';
+    }
   }
 
-  pos.x = THREE.MathUtils.clamp(pos.x, -165, 165);
-  pos.z = THREE.MathUtils.clamp(pos.z, -165, 165);
+  pos.x = THREE.MathUtils.clamp(pos.x, -174, 174);
+  pos.z = THREE.MathUtils.clamp(pos.z, -174, 174);
 
-  // Face the direction of travel/camera forward; camera stays behind the hero.
+  // Character faces its actual movement direction; otherwise faces camera-forward.
+  const speed = Math.hypot(vel.x, vel.z);
+  if (speed > 0.65) {
+    hero.rotation.y = Math.atan2(vel.x, vel.z);
+  } else {
+    hero.rotation.y = Math.atan2(forward.x, forward.z);
+  }
   hero.position.copy(pos);
-  hero.rotation.y = yaw;
-  const moveAmount = Math.min(1, Math.hypot(vel.x, vel.z) / 9);
-  const swingAmount = anchor ? 0.7 : 0;
-  const t = performance.now() * 0.008;
-  for (let i = 0; i < armPivots.length; i++) {
-    armPivots[i].rotation.x = anchor ? (i === 0 ? -0.8 : -0.45) : Math.sin(t) * moveAmount * (i === 0 ? 0.55 : -0.55);
-  }
-  for (let i = 0; i < legPivots.length; i++) {
-    legPivots[i].rotation.x = anchor ? (i === 0 ? 0.35 : -0.35) : Math.sin(t) * moveAmount * (i === 0 ? -0.5 : 0.5);
-  }
-  hero.rotation.z = THREE.MathUtils.clamp(-vel.x * 0.009, -0.12, 0.12);
 
-  if (webLine) {
-    webLine.geometry.setFromPoints([
-      pos.clone().add(new THREE.Vector3(0, 2.65, 0)),
-      anchor
-    ]);
+  // Running cycle, swing pose and a gentle breathing motion.
+  movementTime += dt * (4.5 + speed * 0.55);
+  const walking = Math.min(1, speed / 5.5);
+  const swingBlend = anchor ? 1 : 0;
+  const cycle = Math.sin(movementTime);
+
+  torso.scale.y = 1 + Math.sin(now * 0.003) * 0.012;
+  torso.rotation.x = anchor ? -0.16 : -Math.min(0.12, speed * 0.008);
+
+  for (let i = 0; i < 2; i++) {
+    const side = i === 0 ? -1 : 1;
+    shoulders[i].rotation.x =
+      -1.15 * swingBlend + Math.sin(movementTime) * walking * 0.5;
+    shoulders[i].rotation.z =
+      side * (0.10 + 0.25 * walking) * (1 - swingBlend);
+    elbows[i].rotation.x =
+      -0.55 * swingBlend + Math.max(0, cycle * side) * walking * 0.45;
+    thighs[i].rotation.x =
+      0.30 * swingBlend + Math.sin(movementTime + i * Math.PI) * walking * 0.7;
+    knees[i].rotation.x =
+      -0.65 * swingBlend + Math.max(0, -cycle * side) * walking * 0.65;
   }
 
-  const target = pos.clone().add(new THREE.Vector3(0, 2.25, 0));
-  const orbitDistance = 10.5;
-  const horizontalDistance = Math.cos(pitch) * orbitDistance;
+  // Keep the web connected to the raised hand while swinging.
+  if (webLine && anchor) {
+    const hand = pos.clone().add(new THREE.Vector3(0.45, 2.48, 0.2));
+    webLine.geometry.setFromPoints([hand, anchor]);
+  }
+
+  // Orbit camera. The look target moves upward when the player swipes upward.
+  const horizontalDistance = 10.2;
   const cameraOffset = new THREE.Vector3(
-    -Math.sin(yaw) * horizontalDistance,
-    2.0 + Math.sin(pitch) * orbitDistance,
-    -Math.cos(yaw) * horizontalDistance
+    Math.sin(cameraYaw) * horizontalDistance,
+    3.5,
+    -Math.cos(cameraYaw) * horizontalDistance
   );
-  const desiredCamera = target.clone().add(cameraOffset);
-  camera.position.lerp(desiredCamera, 1 - Math.pow(0.0015, dt));
-  camera.lookAt(target);
+  const desiredCamera = pos.clone().add(cameraOffset);
+  camera.position.lerp(desiredCamera, 1 - Math.pow(0.001, dt));
+
+  cameraTarget.copy(pos).add(new THREE.Vector3(0, 2.35, 0));
+  // Keep the hero framed while pitch changes only the vertical viewing angle.
+  cameraAim.copy(cameraTarget)
+    .add(new THREE.Vector3(0, Math.tan(cameraPitch) * 10, 0));
+  camera.lookAt(cameraAim);
 
   alt.textContent = String(Math.max(0, Math.floor(pos.y)));
+
+  // Move cars along the avenues.
   for (const car of cars) {
     car.position.z += car.userData.speed * dt;
-    if (car.position.z > 168) car.position.z = -168;
-    if (car.position.z < -168) car.position.z = 168;
+    if (car.position.z > 175) car.position.z = -175;
+    if (car.position.z < -175) car.position.z = 175;
   }
 }
 
-// Put camera in a valid starting position before the first gameplay frame.
-camera.position.set(0, 5.8, -9.5);
-camera.lookAt(0, 2.2, 0);
+// ============================================================
+// 11. START, RESIZE AND RENDER
+// ============================================================
+camera.position.set(0, 3.5, -10.2);
+camera.lookAt(0, 2.35, 11);
 hero.position.copy(pos);
 
 let previousTime = performance.now();
@@ -712,7 +1045,8 @@ function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min(0.025, (now - previousTime) / 1000);
   previousTime = now;
-  if (started) update(dt);
+
+  if (started) update(dt, now);
   renderer.render(scene, camera);
 }
 requestAnimationFrame(animate);
