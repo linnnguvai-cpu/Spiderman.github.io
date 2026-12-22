@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Spider-Man: City Swing</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;font-family:system-ui,Arial;color:#fff;touch-action:none}
+canvas{display:block;width:100vw;height:100vh}
+#hud{position:fixed;inset:12px 12px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:8px}
+.panel{background:#07111fcc;border:1px solid #ffffff33;border-radius:12px;padding:9px 12px;backdrop-filter:blur(8px);font-weight:700;text-shadow:0 2px 4px #000}
+#help{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#07111fdd;border:1px solid #ffffff44;border-radius:14px;padding:10px 14px;text-align:center;font-size:13px;white-space:nowrap;pointer-events:none}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#07111f99,#07111fee)}
+.card{width:min(90vw,420px);padding:24px;border-radius:20px;text-align:center;background:#101f33;border:1px solid #ffffff33;box-shadow:0 20px 60px #0008}
+h1{margin:0 0 8px;font-size:30px}p{line-height:1.5;color:#d5e2f2}
+button{border:0;border-radius:12px;padding:13px 22px;font-size:17px;font-weight:800;color:white;background:linear-gradient(135deg,#e52d3d,#a90f28);box-shadow:0 5px 0 #690c1b}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #690c1b}
+#restart{position:fixed;right:14px;bottom:14px;display:none}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud"><div class="panel">🕷️ SPIDER-MAN<br><small>Điểm: <span id="score">0</span></small></div><div class="panel">Kỷ lục: <span id="best">0</span><br><small id="status">Sẵn sàng</small></div></div>
+<div id="help">Chạm và giữ màn hình để bắn tơ · Thả ra để buông tơ</div>
+<button id="restart">Chơi lại</button>
+<div id="start"><div class="card"><h1>🕷️ Spider-Man</h1><p>Đu tơ qua thành phố, né các tòa nhà và bay càng xa càng tốt.</p><p><b>Chạm giữ</b> để bám tơ. <b>Thả tay</b> để phóng đi.</p><button id="play">BẮT ĐẦU</button></div></div>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),statusEl=document.getElementById('status');
+let W=0,H=0,dpr=1,player,buildings=[],web=null,cam=0,score=0,best=Number(localStorage.getItem('spiderBest')||0),running=false,dead=false,holding=false,frame=0,particles=[];
+bestEl.textContent=best;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(player&&!running)player.y=H*.38}
+addEventListener('resize',resize);resize();
+function reset(){player={x:100,y:H*.38,vx:4.2,vy:0,r:15};buildings=[];particles=[];web=null;cam=0;score=0;frame=0;dead=false;running=true;holding=false;scoreEl.textContent='0';statusEl.textContent='Đang đu';document.getElementById('restart').style.display='none';for(let i=0;i<9;i++)addBuilding(i*210+260)}
+function addBuilding(x){let h=130+Math.random()*Math.max(100,H*.42);buildings.push({x,w:75+Math.random()*70,h,lit:Math.random()})}
+function attach(){if(!running||dead||web)return;let ax=player.x+125,ay=Math.max(55,player.y-155-Math.random()*80);web={x:ax,y:ay,len:Math.hypot(ax-player.x,ay-player.y)};statusEl.textContent='Đang bám tơ'}
+function release(){if(!web)return;let dx=player.x-web.x,dy=player.y-web.y,dist=Math.hypot(dx,dy)||1;let tx=-dy/dist,ty=dx/dist;if(player.vx*tx+player.vy*ty<0){tx=-tx;ty=-ty}let speed=Math.max(6,Math.hypot(player.vx,player.vy));player.vx=tx*speed+1.2;player.vy=ty*speed;web=null;statusEl.textContent='Bay tự do'}
+function down(e){e.preventDefault();if(!running||dead)return;holding=true;attach()}
+function up(e){e.preventDefault();holding=false;release()}
+canvas.addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+function end(){dead=true;running=false;statusEl.textContent='Va chạm';if(score>best){best=score;localStorage.setItem('spiderBest',best);bestEl.textContent=best}document.getElementById('restart').style.display='block'}
+function update(){
+ if(!running)return;frame++;
+ // Camera and world motion
+ player.vy+=.34;player.vx+=(4.5-player.vx)*.006;
+ player.x+=player.vx;player.y+=player.vy;
+ if(web){let dx=player.x-web.x,dy=player.y-web.y,d=Math.hypot(dx,dy)||1;let nx=dx/d,ny=dy/d;player.x=web.x+nx*web.len;player.y=web.y+ny*web.len;let radial=player.vx*nx+player.vy*ny;player.vx-=radial*nx;player.vy-=radial*ny;player.vy+=.23;if(!holding)release()}
+ cam=Math.max(0,player.x-W*.28);score=Math.max(score,Math.floor(cam/10));scoreEl.textContent=score;
+ for(let b of buildings){let sx=b.x-cam;if(sx+b.w<0){b.x+=buildings.length*210+Math.random()*80;b.h=130+Math.random()*Math.max(100,H*.42);b.w=75+Math.random()*70;b.lit=Math.random()}
+ let top=H-b.h;if(player.x+player.r>b.x&&player.x-player.r<b.x+b.w&&player.y+player.r>top){end();break}}
+ if(player.y>H+40||player.y< -100)end();
+}
+function drawCity(){
+ let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#172a4b');sky.addColorStop(.55,'#365d7b');sky.addColorStop(1,'#f09a65');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#ffd49a';ctx.beginPath();ctx.arc(W*.78,H*.22,38,0,Math.PI*2);ctx.fill();
+ // distant skyline
+ for(let i=0;i<18;i++){let x=((i*137-cam*.22)%(W+180)+W+180)%(W+180)-80,h=100+(i*47%170);ctx.fillStyle='#17283d';ctx.fillRect(x,H-h,65,h)}
+ for(let b of buildings){let x=b.x-cam;if(x>W+10||x+b.w< -10)continue;let top=H-b.h;let g=ctx.createLinearGradient(x,top,x+b.w, H);g.addColorStop(0,'#18283d');g.addColorStop(1,'#0b1729');ctx.fillStyle=g;ctx.fillRect(x,top,b.w,b.h);ctx.fillStyle='#f7c77a';for(let yy=top+14;yy<H-10;yy+=22)for(let xx=x+10;xx<x+b.w-7;xx+=18)if(((Math.floor(xx)+Math.floor(yy)+Math.floor(b.lit*10))%3)!==0)ctx.fillRect(xx,yy,7,10);ctx.fillStyle='#0a1422';ctx.fillRect(x,top,b.w,5)}
+}
+function drawHero(){
+ let x=player.x-cam,y=player.y;
+ if(web){ctx.strokeStyle='#f5f7ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(web.x-cam,web.y);ctx.stroke()}
+ ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(player.vy,player.vx)*.35);
+ // limbs
+ ctx.lineCap='round';ctx.lineWidth=9;ctx.strokeStyle='#172c54';
+ ctx.beginPath();ctx.moveTo(-3,3);ctx.lineTo(-18,22);ctx.lineTo(-27,28);ctx.moveTo(5,4);ctx.lineTo(19,17);ctx.lineTo(26,12);ctx.stroke();
+ ctx.strokeStyle='#b91f35';ctx.beginPath();ctx.moveTo(-7,-1);ctx.lineTo(-18,-14);ctx.moveTo(7,-1);ctx.lineTo(18,-15);ctx.stroke();
+ // torso
+ ctx.fillStyle='#c9233b';ctx.beginPath();ctx.ellipse(0,2,12,19,.1,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#173b70';ctx.fillRect(-9,7,18,12);
+ // head
+ ctx.fillStyle='#c9233b';ctx.beginPath();ctx.arc(0,-22,12,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-5,-23,4,6,-.35,0,Math.PI*2);ctx.ellipse(5,-23,4,6,.35,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#711525';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-5,-10);ctx.lineTo(0,-5);ctx.lineTo(5,-10);ctx.stroke();
+ ctx.restore();
+}
+function draw(){ctx.clearRect(0,0,W,H);drawCity();if(player)drawHero();if(dead){ctx.fillStyle='#07111f99';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='white';ctx.font='bold 32px system-ui';ctx.fillText('ĐỤNG TÒA NHÀ!',W/2,H*.43);ctx.font='18px system-ui';ctx.fillText('Điểm: '+score,W/2,H*.43+34)}}
+function loop(){update();draw();requestAnimationFrame(loop)}
+document.getElementById('play').onclick=()=>{document.getElementById('start').style.display='none';reset()};
+document.getElementById('restart').onclick=reset;
+player={x:100,y:H*.38,vx:4,vy:0,r:15};loop();
+})();
+</script>
+</body>
+</html>
